@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_microphone.py ___________________
+ImportError while importing test module '/mnt/data/voice_control_starter/tests/test_microphone.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_microphone.py:2: in <module>
+    from voice_control.microphone import Microphone, CaptureError, AudioClip
+E   ModuleNotFoundError: No module named 'voice_control.microphone'
+=========================== short test summary info ============================
+ERROR tests/test_microphone.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.13s

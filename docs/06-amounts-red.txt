@@ -1,0 +1,2112 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..FFFFF    [100%]
+=================================== FAILURES ===================================
+________ test_experimental_accepts[move forward 0.5 meters-FORWARD:0.5] ________
+
+phrase = 'move forward 0.5 meters', expected = 'FORWARD:0.5'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+____ test_experimental_accepts[move forward fifty centimeters-FORWARD:0.5] _____
+
+phrase = 'move forward fifty centimeters', expected = 'FORWARD:0.5'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+______ test_experimental_accepts[move forward 50 centimeters-FORWARD:0.5] ______
+
+phrase = 'move forward 50 centimeters', expected = 'FORWARD:0.5'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+_________ test_experimental_accepts[move forward one meter-FORWARD:1] __________
+
+phrase = 'move forward one meter', expected = 'FORWARD:1'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+_ test_experimental_accepts[move forward zero point two five meters-FORWARD:0.25] _
+
+phrase = 'move forward zero point two five meters', expected = 'FORWARD:0.25'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+_____ test_experimental_accepts[move forward 0 point 5 meters-FORWARD:0.5] _____
+
+phrase = 'move forward 0 point 5 meters', expected = 'FORWARD:0.5'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+_______ test_experimental_accepts[move forward 0.05 meters-FORWARD:0.05] _______
+
+phrase = 'move forward 0.05 meters', expected = 'FORWARD:0.05'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+____ test_experimental_accepts[move forward five centimeters-FORWARD:0.05] _____
+
+phrase = 'move forward five centimeters', expected = 'FORWARD:0.05'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+__ test_experimental_accepts[move forward one hundred centimeters-FORWARD:1] ___
+
+phrase = 'move forward one hundred centimeters', expected = 'FORWARD:1'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+_____ test_experimental_accepts[  TURN\tLEFT Forty-Five degrees! -LEFT:45] _____
+
+phrase = '  TURN\tLEFT Forty-Five degrees! ', expected = 'LEFT:45'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+___________ test_experimental_accepts[turn left 45 degrees-LEFT:45] ____________
+
+phrase = 'turn left 45 degrees', expected = 'LEFT:45'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+____________ test_experimental_accepts[turn left one degree-LEFT:1] ____________
+
+phrase = 'turn left one degree', expected = 'LEFT:1'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+__ test_experimental_accepts[turn right one hundred twenty degrees-RIGHT:120] __
+
+phrase = 'turn right one hundred twenty degrees', expected = 'RIGHT:120'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+_ test_experimental_accepts[turn right one hundred and eighty degrees-RIGHT:180] _
+
+phrase = 'turn right one hundred and eighty degrees', expected = 'RIGHT:180'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+_________ test_experimental_accepts[turn right 180 degrees-RIGHT:180] __________
+
+phrase = 'turn right 180 degrees', expected = 'RIGHT:180'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+_________ test_experimental_accepts[turn ninety degrees left-LEFT:90] __________
+
+phrase = 'turn ninety degrees left', expected = 'LEFT:90'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+__________ test_experimental_accepts[turn 90 degrees right-RIGHT:90] ___________
+
+phrase = 'turn 90 degrees right', expected = 'RIGHT:90'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+_______________ test_experimental_accepts[move forward-FORWARD] ________________
+
+phrase = 'move forward', expected = 'FORWARD'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+__________________ test_experimental_accepts[turn left-LEFT] ___________________
+
+phrase = 'turn left', expected = 'LEFT'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+_________________ test_experimental_accepts[turn right-RIGHT] __________________
+
+phrase = 'turn right', expected = 'RIGHT'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+_____________________ test_experimental_accepts[stop-STOP] _____________________
+
+phrase = 'stop', expected = 'STOP'
+
+    @pytest.mark.parametrize(('phrase', 'expected'), [
+        ('move forward 0.5 meters', 'FORWARD:0.5'),
+        ('move forward fifty centimeters', 'FORWARD:0.5'),
+        ('move forward 50 centimeters', 'FORWARD:0.5'),
+        ('move forward one meter', 'FORWARD:1'),
+        ('move forward zero point two five meters', 'FORWARD:0.25'),
+        ('move forward 0 point 5 meters', 'FORWARD:0.5'),
+        ('move forward 0.05 meters', 'FORWARD:0.05'),
+        ('move forward five centimeters', 'FORWARD:0.05'),
+        ('move forward one hundred centimeters', 'FORWARD:1'),
+        ('  TURN\tLEFT Forty-Five degrees! ', 'LEFT:45'),
+        ('turn left 45 degrees', 'LEFT:45'),
+        ('turn left one degree', 'LEFT:1'),
+        ('turn right one hundred twenty degrees', 'RIGHT:120'),
+        ('turn right one hundred and eighty degrees', 'RIGHT:180'),
+        ('turn right 180 degrees', 'RIGHT:180'),
+        ('turn ninety degrees left', 'LEFT:90'),
+        ('turn 90 degrees right', 'RIGHT:90'),
+        ('move forward', 'FORWARD'), ('turn left', 'LEFT'),
+        ('turn right', 'RIGHT'), ('stop', 'STOP'),
+    ])
+    def test_experimental_accepts(phrase, expected):
+>       assert parse_command(phrase, experimental_amounts=True) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:30: TypeError
+_________________________ test_experimental_rejects[] __________________________
+
+phrase = ''
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_________________________ test_experimental_rejects[ ] _________________________
+
+phrase = ' '
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+____________________ test_experimental_rejects[hello there] ____________________
+
+phrase = 'hello there'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_____ test_experimental_rejects[don\u2019t move forward fifty centimeters] _____
+
+phrase = 'don’t move forward fifty centimeters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+________ test_experimental_rejects[do not turn left forty five degrees] ________
+
+phrase = 'do not turn left forty five degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_____________ test_experimental_rejects[turn left and turn right] ______________
+
+phrase = 'turn left and turn right'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+__ test_experimental_rejects[turn left 45 degrees and turn right 90 degrees] ___
+
+phrase = 'turn left 45 degrees and turn right 90 degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_________ test_experimental_rejects[move forward 0.5 meters then stop] _________
+
+phrase = 'move forward 0.5 meters then stop'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+___________ test_experimental_rejects[please turn right 45 degrees] ____________
+
+phrase = 'please turn right 45 degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+__________________ test_experimental_rejects[move forward 50] __________________
+
+phrase = 'move forward 50'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+________________ test_experimental_rejects[move forward meters] ________________
+
+phrase = 'move forward meters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_________________ test_experimental_rejects[turn left ninety] __________________
+
+phrase = 'turn left ninety'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_____________ test_experimental_rejects[move forward -0.5 meters] ______________
+
+phrase = 'move forward -0.5 meters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+______ test_experimental_rejects[move forward negative five centimeters] _______
+
+phrase = 'move forward negative five centimeters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_______________ test_experimental_rejects[move forward 0 meters] _______________
+
+phrase = 'move forward 0 meters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+___________ test_experimental_rejects[move forward four centimeters] ___________
+
+phrase = 'move forward four centimeters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_____________ test_experimental_rejects[move forward 1.01 meters] ______________
+
+phrase = 'move forward 1.01 meters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+______________ test_experimental_rejects[move forward two meters] ______________
+
+phrase = 'move forward two meters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_____________ test_experimental_rejects[move forward 0.055 meters] _____________
+
+phrase = 'move forward 0.055 meters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+___________ test_experimental_rejects[move forward 5.5 centimeters] ____________
+
+phrase = 'move forward 5.5 centimeters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_____________ test_experimental_rejects[move forward 1e-1 meters] ______________
+
+phrase = 'move forward 1e-1 meters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+______________ test_experimental_rejects[move forward nan meters] ______________
+
+phrase = 'move forward nan meters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_____________ test_experimental_rejects[move forward half a meter] _____________
+
+phrase = 'move forward half a meter'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+________________ test_experimental_rejects[move forward 5 feet] ________________
+
+phrase = 'move forward 5 feet'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_______________ test_experimental_rejects[turn right 0 degrees] ________________
+
+phrase = 'turn right 0 degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_______________ test_experimental_rejects[turn left -90 degrees] _______________
+
+phrase = 'turn left -90 degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+______________ test_experimental_rejects[turn right 181 degrees] _______________
+
+phrase = 'turn right 181 degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+______________ test_experimental_rejects[turn right 360 degrees] _______________
+
+phrase = 'turn right 360 degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+______________ test_experimental_rejects[turn left 45.5 degrees] _______________
+
+phrase = 'turn left 45.5 degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+________ test_experimental_rejects[turn left ninety point five degrees] ________
+
+phrase = 'turn left ninety point five degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_____________ test_experimental_rejects[turn left one two degrees] _____________
+
+phrase = 'turn left one two degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+______ test_experimental_rejects[turn right one hundred hundred degrees] _______
+
+phrase = 'turn right one hundred hundred degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_________ test_experimental_rejects[turn left forty and five degrees] __________
+
+phrase = 'turn left forty and five degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+___________ test_experimental_rejects[turn left forty--five degrees] ___________
+
+phrase = 'turn left forty--five degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_________ test_experimental_rejects[turn left one hundred and degrees] _________
+
+phrase = 'turn left one hundred and degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+__________ test_experimental_rejects[turn left ninety ninety degrees] __________
+
+phrase = 'turn left ninety ninety degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+__________ test_experimental_rejects[move forward zero point meters] ___________
+
+phrase = 'move forward zero point meters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_______ test_experimental_rejects[move forward zero point twenty meters] _______
+
+phrase = 'move forward zero point twenty meters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_____________ test_experimental_rejects[move forward 0.2.5 meters] _____________
+
+phrase = 'move forward 0.2.5 meters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+__________________ test_experimental_rejects[stop 90 degrees] __________________
+
+phrase = 'stop 90 degrees'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+_______________ test_experimental_rejects[turn right 45 meters] ________________
+
+phrase = 'turn right 45 meters'
+
+    @pytest.mark.parametrize('phrase', [
+        '', ' ', 'hello there', 'don’t move forward fifty centimeters',
+        'do not turn left forty five degrees', 'turn left and turn right',
+        'turn left 45 degrees and turn right 90 degrees',
+        'move forward 0.5 meters then stop', 'please turn right 45 degrees',
+        'move forward 50', 'move forward meters', 'turn left ninety',
+        'move forward -0.5 meters', 'move forward negative five centimeters',
+        'move forward 0 meters', 'move forward four centimeters',
+        'move forward 1.01 meters', 'move forward two meters',
+        'move forward 0.055 meters', 'move forward 5.5 centimeters',
+        'move forward 1e-1 meters', 'move forward nan meters',
+        'move forward half a meter', 'move forward 5 feet',
+        'turn right 0 degrees', 'turn left -90 degrees',
+        'turn right 181 degrees', 'turn right 360 degrees',
+        'turn left 45.5 degrees', 'turn left ninety point five degrees',
+        'turn left one two degrees', 'turn right one hundred hundred degrees',
+        'turn left forty and five degrees', 'turn left forty--five degrees',
+        'turn left one hundred and degrees', 'turn left ninety ninety degrees',
+        'move forward zero point meters', 'move forward zero point twenty meters',
+        'move forward 0.2.5 meters', 'stop 90 degrees', 'turn right 45 meters',
+    ])
+    def test_experimental_rejects(phrase):
+>       assert parse_command(phrase, experimental_amounts=True) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:55: TypeError
+______ test_one_final_outcome[turn left forty five degrees-True-LEFT:45] _______
+
+phrase = 'turn left forty five degrees', enabled = True, expected = 'LEFT:45'
+
+    @pytest.mark.parametrize(('phrase', 'enabled', 'expected'), [
+        ('turn left forty five degrees', True, 'LEFT:45'),
+        ('turn left forty five degrees', False, None),
+        ('move forward fifty centimeters then stop', True, None),
+        ('stop', True, 'STOP'),
+    ])
+    def test_one_final_outcome(phrase, enabled, expected):
+        ptt = PushToTalk(FakeMicrophone())
+        recognizer = FakeRecognizer(phrase)
+        assert ptt.press()
+        clip = ptt.release()
+>       outcome = process_utterance(clip, recognizer, experimental_amounts=enabled)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: process_utterance() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:90: TypeError
+_______ test_one_final_outcome[turn left forty five degrees-False-None] ________
+
+phrase = 'turn left forty five degrees', enabled = False, expected = None
+
+    @pytest.mark.parametrize(('phrase', 'enabled', 'expected'), [
+        ('turn left forty five degrees', True, 'LEFT:45'),
+        ('turn left forty five degrees', False, None),
+        ('move forward fifty centimeters then stop', True, None),
+        ('stop', True, 'STOP'),
+    ])
+    def test_one_final_outcome(phrase, enabled, expected):
+        ptt = PushToTalk(FakeMicrophone())
+        recognizer = FakeRecognizer(phrase)
+        assert ptt.press()
+        clip = ptt.release()
+>       outcome = process_utterance(clip, recognizer, experimental_amounts=enabled)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: process_utterance() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:90: TypeError
+__ test_one_final_outcome[move forward fifty centimeters then stop-True-None] __
+
+phrase = 'move forward fifty centimeters then stop', enabled = True
+expected = None
+
+    @pytest.mark.parametrize(('phrase', 'enabled', 'expected'), [
+        ('turn left forty five degrees', True, 'LEFT:45'),
+        ('turn left forty five degrees', False, None),
+        ('move forward fifty centimeters then stop', True, None),
+        ('stop', True, 'STOP'),
+    ])
+    def test_one_final_outcome(phrase, enabled, expected):
+        ptt = PushToTalk(FakeMicrophone())
+        recognizer = FakeRecognizer(phrase)
+        assert ptt.press()
+        clip = ptt.release()
+>       outcome = process_utterance(clip, recognizer, experimental_amounts=enabled)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: process_utterance() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:90: TypeError
+____________________ test_one_final_outcome[stop-True-STOP] ____________________
+
+phrase = 'stop', enabled = True, expected = 'STOP'
+
+    @pytest.mark.parametrize(('phrase', 'enabled', 'expected'), [
+        ('turn left forty five degrees', True, 'LEFT:45'),
+        ('turn left forty five degrees', False, None),
+        ('move forward fifty centimeters then stop', True, None),
+        ('stop', True, 'STOP'),
+    ])
+    def test_one_final_outcome(phrase, enabled, expected):
+        ptt = PushToTalk(FakeMicrophone())
+        recognizer = FakeRecognizer(phrase)
+        assert ptt.press()
+        clip = ptt.release()
+>       outcome = process_utterance(clip, recognizer, experimental_amounts=enabled)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: process_utterance() got an unexpected keyword argument 'experimental_amounts'
+
+tests/test_parameterized_commands.py:90: TypeError
+___________________________ test_diagnostics_opt_in ____________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fe032228510>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fe0323c78c0>
+
+    def test_diagnostics_opt_in(monkeypatch, capsys):
+        import sys
+        from voice_control import diagnostics
+        monkeypatch.setattr(diagnostics, 'VoskRecognizer', lambda _: FakeRecognizer('move forward one meter'))
+        monkeypatch.setattr(diagnostics, 'read_wav', lambda _: AudioClip(b'\x01\x00', 16000))
+        monkeypatch.setattr(sys, 'argv', ['diagnostics', 'transcribe', 'test.wav', '--experimental-amounts'])
+>       diagnostics.main()
+
+tests/test_parameterized_commands.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+voice_control/diagnostics.py:35: in main
+    args = p.parse_args()
+           ^^^^^^^^^^^^^^
+/usr/lib/python3.13/argparse.py:1916: in parse_args
+    self.error(msg)
+/usr/lib/python3.13/argparse.py:2672: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='diagnostics', usage=None, description='Optional independent microphone and recognition smoke tests (local WAV only).', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = 'diagnostics: error: unrecognized arguments: --experimental-amounts\n'
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+/usr/lib/python3.13/argparse.py:2659: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: diagnostics [-h] {capture,transcribe} ...
+diagnostics: error: unrecognized arguments: --experimental-amounts
+=========================== short test summary info ============================
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[move forward 0.5 meters-FORWARD:0.5] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[move forward fifty centimeters-FORWARD:0.5] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[move forward 50 centimeters-FORWARD:0.5] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[move forward one meter-FORWARD:1] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[move forward zero point two five meters-FORWARD:0.25] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[move forward 0 point 5 meters-FORWARD:0.5] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[move forward 0.05 meters-FORWARD:0.05] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[move forward five centimeters-FORWARD:0.05] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[move forward one hundred centimeters-FORWARD:1] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[  TURN\tLEFT Forty-Five degrees! -LEFT:45] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[turn left 45 degrees-LEFT:45] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[turn left one degree-LEFT:1] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[turn right one hundred twenty degrees-RIGHT:120] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[turn right one hundred and eighty degrees-RIGHT:180] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[turn right 180 degrees-RIGHT:180] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[turn ninety degrees left-LEFT:90] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[turn 90 degrees right-RIGHT:90] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[move forward-FORWARD] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[turn left-LEFT] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[turn right-RIGHT] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_accepts[stop-STOP] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[ ] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[hello there] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[don\u2019t move forward fifty centimeters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[do not turn left forty five degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn left and turn right] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn left 45 degrees and turn right 90 degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward 0.5 meters then stop] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[please turn right 45 degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward 50] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward meters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn left ninety] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward -0.5 meters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward negative five centimeters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward 0 meters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward four centimeters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward 1.01 meters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward two meters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward 0.055 meters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward 5.5 centimeters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward 1e-1 meters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward nan meters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward half a meter] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward 5 feet] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn right 0 degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn left -90 degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn right 181 degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn right 360 degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn left 45.5 degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn left ninety point five degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn left one two degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn right one hundred hundred degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn left forty and five degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn left forty--five degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn left one hundred and degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn left ninety ninety degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward zero point meters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward zero point twenty meters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[move forward 0.2.5 meters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[stop 90 degrees] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_experimental_rejects[turn right 45 meters] - TypeError: parse_command() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_one_final_outcome[turn left forty five degrees-True-LEFT:45] - TypeError: process_utterance() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_one_final_outcome[turn left forty five degrees-False-None] - TypeError: process_utterance() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_one_final_outcome[move forward fifty centimeters then stop-True-None] - TypeError: process_utterance() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_one_final_outcome[stop-True-STOP] - TypeError: process_utterance() got an unexpected keyword argument 'experimental_amounts'
+FAILED tests/test_parameterized_commands.py::test_diagnostics_opt_in - SystemExit: 2
+67 failed, 2 passed in 0.29s
