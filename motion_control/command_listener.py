@@ -11,8 +11,13 @@ class CommandListener(Node):
         )
         self.get_logger().info('Waiting for a command on /voice_command')
 
+
     def on_command(self, message):
-        self.get_logger().info(f'Received: {message.data}')
+        command = message.data
+        if command in ("FORWARD", "LEFT", "RIGHT", "STOP"):
+                self.get_logger().info(f'Accepted: {command}')
+        else:
+                self.get_logger().warning(f"Ignored unknown command: {command!r}")
 
 
 def main():
