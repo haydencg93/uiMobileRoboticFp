@@ -1,5 +1,6 @@
 """Place beside pyproject.toml in Hayden's repository on the microphone PC."""
 import argparse
+import shlex
 import subprocess
 from pathlib import Path
 
@@ -13,13 +14,22 @@ def main():
     parser.add_argument("robot", help="SSH destination used by this PC")
     parser.add_argument("--model", default="models/vosk-model-small-en-us-0.15")
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--domain", type=int, default=3)
+    parser.add_argument("--namespace", default="/")
     args = parser.parse_args()
     recognizer = VoskRecognizer(Path(args.model))
     mic = Microphone()
-    remote = "source /opt/ros/jazzy/setup.bash && export ROS_DOMAIN_ID=3 && exec python3 ~/voice_motion.py --stdin"
+    flags = ["--stdin"]
     if args.live:
-        remote += " --live"
-    with subprocess.Popen(["ssh", "-T", args.robot, "bash -c '" + remote + "'"],
+        flags.append("--live")
+    namespace = args.namespace.strip("/")
+    if namespace:
+        flags.append("--ros-args")
+        for topic in ("odom", "imu", "scan", "cmd_vel", "test_cmd_vel"):
+            flags.extend(["-r", f"/{topic}:=/{namespace}/{topic}"])
+    remote = (f"source /opt/ros/jazzy/setup.bash && export ROS_DOMAIN_ID={args.domain} "
+              f"&& exec python3 ~/voice_motion.py {shlex.join(flags)}")
+    with subprocess.Popen(["ssh", "-T", args.robot, "bash -c " + shlex.quote(remote)],
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as robot:
         from threading import Thread
 
@@ -72,3 +82,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
