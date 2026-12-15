@@ -48,7 +48,7 @@ The report separates three kinds of statements:
 
 Hayden Gamble built the voice side: audio capture, the Vosk adapter, the exact phrase parser, the push-to-talk state machine, the dry-run window, the diagnostic tool, and the SSH bridge.
 
-Nomi Wang built the robot side: the ROS 2 voice-command listener, command validation and error handling, the integration of voice commands with motion and LiDAR stopping, the configurable demo, and a launcher for repeatable runs.
+Nomi Wang designed and implemented the ROS 2 motion controller for the course-provided TurtleBot3. The controller validates commands, tracks displacement and rotation using wheel odometry and IMU data, and stops the robot when LiDAR detects a nearby obstacle, sensor data becomes stale, or a movement times out. Nomi also developed the command listener, configurable demo, and launch script.
 
 ## 2. Related Work
 
@@ -284,15 +284,11 @@ On exit, closing stdin makes the controller's reader thread finish. The main loo
 
 One cosmetic issue remains: the app prints `Connecting to turtle3` for every robot. The SSH destination is still the argument, so the connection is correct. Only the message is stale.
 
-### 3.5 The robot platform and ROS 2
+### 3.5 Robotic platform and ROS 2 environment
 
-*Author: Nomi Wang.*
+The course provided the TurtleBot3 Burger and its ROS 2 Jazzy environment. The existing software reads the sensors and drives the wheels in response to velocity commands. Our project used those interfaces to control the robot from spoken commands. Table 5 summarizes the hardware and the configuration used for the demo.
 
-The robot side takes a command word and makes the robot execute it safely. The robot-side work moved through these steps: a ROS 2 voice-command listener, validation of incoming commands and error handling, integration of voice commands with motion and LiDAR stopping, a configurable demo, and a launcher for repeatable runs.
-
-**Hardware**: Table 5 lists the parts.
-
-**Table 5**: The robot hardware.
+**Table 5** — TurtleBot3 hardware and demo configuration
 
 | Component | Detail |
 |---|---|
@@ -304,7 +300,9 @@ The robot side takes a command word and makes the robot execute it safely. The r
 | IMU | On the OpenCR board |
 | ROS domain | 3 for the demo |
 
-**Bring-up**: the robot side starts with one launch file [3].
+#### Starting the robot
+
+We started the existing TurtleBot3 software on the Raspberry Pi using the launch file provided by ROBOTIS [3].
 
 ```bash
 source /opt/ros/jazzy/setup.bash
@@ -312,9 +310,7 @@ export ROS_DOMAIN_ID=3 TURTLEBOT3_MODEL=burger
 ros2 launch turtlebot3_bringup robot.launch.py
 ```
 
-The launch file starts three main processes.
-
-**Table 6**: The processes in the bring-up.
+**Table 6** — Processes started by the TurtleBot3 launch file
 
 | Process | Job |
 |---|---|
@@ -322,16 +318,9 @@ The launch file starts three main processes.
 | `ld08_driver` | Talks to the LDS-02 LiDAR and publishes `/scan`. |
 | `turtlebot3_ros` (`turtlebot3_node`) | Talks to the OpenCR, reads the encoders and the IMU, publishes odometry and sensor state, and subscribes to velocity commands. |
 
-On the demo robot `turtle6`, the bring-up log showed:
+#### Verifying the ROS 2 interfaces
 
-- The OpenCR port `/dev/ttyACM0` opened successfully.
-- The baud rate changed successfully.
-- The gyro calibration started and ended.
-- The LDS-02 was found on `/dev/ttyUSB0`.
-- The node created the battery, IMU, sensor-state, and joint-state publishers.
-- The differential-drive controller initialized odometry and started.
-
-`ros2 topic info -v /cmd_vel` then showed:
+On `turtle6`, the startup log confirmed that the OpenCR board and LiDAR were connected, the gyro had finished calibrating, and the differential-drive controller had initialized odometry. We then ran `ros2 topic info -v /cmd_vel` to check which message type the base expected.
 
 ```text
 Type: geometry_msgs/msg/TwistStamped
@@ -339,11 +328,9 @@ Subscription count: 1
 Node name: turtlebot3_node
 ```
 
-This is an important compatibility point. The controller publishes `TwistStamped`, and this Jazzy image's `turtlebot3_node` subscribes to `TwistStamped`. On an older image that subscribes to `geometry_msgs/msg/Twist`, the same controller would not connect to the base. The message type must be checked on each robot image.
+The base subscribed to `TwistStamped`, so the motion controller had to publish that same message type. A publisher using `Twist` would be incompatible even if it used the correct topic name.
 
-**The ROS 2 graph**: Table 7 lists the nodes and their topics.
-
-**Table 7**: The nodes and their topics.
+**Table 7** — ROS 2 interfaces used in the project
 
 | Node | Publishes | Subscribes |
 |---|---|---|
@@ -353,114 +340,78 @@ This is an important compatibility point. The controller publishes `TwistStamped
 | `voice_motion` | `/cmd_vel` in live mode, or `/test_cmd_vel` in preview | `/voice_command`, `/scan`, `/odom`, `/imu` |
 | `command_listener` (debug) | — | `/voice_command` |
 
-`voice_motion` also subscribes to `/voice_command`, a `std_msgs/msg/String` topic. This is a second way to send a command, used for manual ROS tests. The demo uses the SSH standard input, not this topic. The stale-command rule applies only to the standard-input path. A direct ROS publisher can bypass it.
+The first three nodes in Table 7 belong to the provided platform. The last two are project nodes. We used `command_listener` to check incoming command words during development. The `voice_motion` node runs the controller described in Section 3.6.
 
-The laptop does not join this graph. It only uses SSH. The controller and the base are on the same Pi, so their DDS discovery is local. The `ROS_DOMAIN_ID` still matters: nodes on different domain IDs do not see each other, even on the same machine.
+The controller and the base ran on the same Raspberry Pi with `ROS_DOMAIN_ID` set to 3. The laptop sent command words over SSH, so it did not need to join the ROS 2 network.
 
-**Contributions**: the robot-side work covers five pieces.
+### 3.6 Motion controller design and implementation
 
-- A ROS 2 listener for voice commands, so commands could be tested without the full demo path.
-- Validation of incoming commands, so unknown words are logged and ignored instead of being published as motion.
-- Integration of the offline voice output with the TurtleBot3 motion controller and LiDAR stopping.
-- A configurable demo: domain, model, LiDAR model, and namespace.
-- A launcher for repeatable runs.
+*Author: Nomi Wang.*
 
-The controller's behavior is described in Section 3.6.
+I designed and implemented the `voice_motion` ROS 2 node in `motion_control/voice_motion.py`. The laptop sends a single word such as `FORWARD`. My controller decides whether the robot can begin moving, publishes velocity commands while the movement is active, and uses sensor feedback to determine when to stop.
 
-### 3.6 The motion controller
+#### Command handling
 
-The controller is `motion_control/voice_motion.py`. It is a ROS 2 node named `voice_motion`, and it is the decision layer between a command word and the wheels.
+I first used the `/voice_command` topic to test the robot with typed commands before integrating speech recognition. The final controller accepts both `std_msgs/msg/String` messages on that topic and command words from the SSH session through standard input. Both paths use the same `command()` method.
 
-**Node setup**: at startup the node:
+For standard input, the controller records when each line arrives and discards motion commands that have waited more than 0.5 seconds before processing. This check applies only to the local input queue. It excludes recognition and network delay, and direct ROS messages bypass it.
 
-- Creates a publisher for `TwistStamped` on `/cmd_vel` in live mode, or `/test_cmd_vel` in preview.
-- Subscribes to `/voice_command` (`String`), `/scan` (`LaserScan`), `/odom` (`Odometry`), and `/imu` (`Imu`).
-- Creates a 20 Hz timer. The timer period is 0.05 seconds.
-- Keeps the latest position, the latest heading, the active command, the LiDAR-clear flag, the start position, the accumulated turn, the deadline, and the last-seen time of each sensor.
+I gave `STOP` priority over all other commands. It bypasses the age and sensor checks, clears the active movement, and publishes zero velocity. For other commands, the controller accepts only `FORWARD`, `BACKWARD`, `LEFT`, and `RIGHT`. It logs and ignores unknown words. If the robot is already moving, the controller ignores new motion requests so they cannot start unexpectedly after the current movement ends.
 
-The sensor subscriptions use the sensor-data QoS profile. This matches the usual best-effort LiDAR and odometry streams.
+#### Sensor validation and obstacle detection
 
-**Sensor checks**: before a command can start, and on every control tick, the controller checks two things.
+I subscribed to `/scan` (`LaserScan`), `/odom` (`Odometry`), and `/imu` (`Imu`) using the ROS 2 sensor data quality of service profile. Each callback updates the latest measurement and its status. The controller checks the required sensors before starting a movement and every 0.05 seconds while moving.
 
-*Freshness*: the required sensors must have produced a message within the last second.
+| Command | Required inputs | Measurement used to stop at the target |
+|---|---|---|
+| `FORWARD`, `BACKWARD` | `/scan` and `/odom` | Displacement from the starting position |
+| `LEFT`, `RIGHT` | `/scan` and `/imu` | Accumulated change in yaw in the commanded direction |
 
-- FORWARD and BACKWARD need `/scan` and `/odom`.
-- LEFT and RIGHT need `/scan` and `/imu`.
+Each required sensor must have provided valid data within the previous second. I reject odometry readings with nonfinite x or y coordinates. For the IMU, I reject unavailable orientation data indicated by a covariance entry of −1, nonfinite quaternion components, and quaternions with a near-zero norm. Missing or stale data prevents a movement from starting and stops one already in progress.
 
-If a sensor is missing or stale, the command is refused with a warning. If an active command loses a sensor, it stops.
+I used the full LiDAR scan because the robot can reverse and turn in place. The scan callback discards nonfinite readings and ranges outside the sensor's reported limits. It then assigns each valid beam to one of four 90° quadrants using the beam angle and tracks the shortest valid range across the entire scan.
 
-*LiDAR clearance*: the scan must cover all four quadrants, and the nearest valid return must be greater than 0.30 m. The code:
-
-- Ignores non-finite ranges.
-- Accepts only ranges between the message's `range_min` and `range_max`.
-- Computes the angle of each beam and groups it into one of four 90° quadrants.
-- Requires all four quadrants to contain at least one valid return.
-- Takes the nearest valid return across the whole scan.
-
-A scan with a close object, or a scan with a missing quadrant, makes `clear` false. If a command is active when such a scan arrives, the controller stops at once. The log line gives the nearest distance and the number of observed quadrants, for example:
+The controller requires at least one valid return in each quadrant and a minimum range greater than 0.30 m. If either condition fails during motion, the scan callback issues a stop immediately. For example, the following message indicates that all four quadrants had returns, but the nearest object was within the stopping threshold.
 
 ```text
 LiDAR stop: nearest=0.245 m, observed quadrants=4/4
 ```
 
-The four-quadrant rule is strict. In a very open area, the LiDAR may have no return in one direction, and the controller will refuse to move. This is intentional: the controller does not assume that an empty direction is safe.
+This choice has a tradeoff. An open area can produce no returns in one quadrant, and an object beside the robot can block a forward command. I treated both cases conservatively because the same clearance check applies to every movement.
 
-The IMU check also rejects invalid data. If the orientation covariance is `-1`, the quaternion is not finite, or its norm is too small, the IMU is treated as missing. The odometry check rejects non-finite x or y in the same way.
+#### Motion control and feedback
 
-**The command gate**: the `command()` method applies these rules in order.
+Once a command passes the checks, the controller records the starting position, resets the accumulated turn, and sets a 10-second deadline. A 20 Hz timer publishes a freshly timestamped `TwistStamped` message on each active control cycle. I used a fixed velocity command for each movement. Sensor feedback determines when to stop. The controller does not use PID control or reduce the commanded speed as the robot approaches the target.
 
-1. STOP always stops. It clears the active command and publishes zero velocity, even if another command is active.
-2. Only four motion words are accepted: FORWARD, BACKWARD, LEFT, RIGHT. Anything else is logged and ignored.
-3. One command at a time. If a command is already active, a new motion command is ignored, not queued. The operator must wait for the current action to finish, or send STOP.
-4. The sensor gate must pass. If freshness or clearance fails, the command is refused and the robot does not move.
-5. The command starts. The controller records the current position as the origin, resets the turn accumulator, sets a 10-second deadline, and logs `Starting <COMMAND>`.
+For forward and backward motion, I set linear.x to +0.05 m/s for forward motion and −0.05 m/s for backward motion. At each timer tick, the controller calculates the displacement from the starting odometry position (x₀, y₀) to the current position (x, y).
 
-The main loop adds one more rule before `command()` is called. A non-STOP line older than 0.5 seconds is dropped. STOP is exempt from this rule.
+d = √[(x − x₀)² + (y − y₀)²]
 
-**Motion primitives**: all motion is open loop at a fixed speed. The controller does not use a PID loop or a speed ramp.
+The displacement magnitude is independent of direction, so both commands use the same stopping condition. When the displacement reaches or exceeds 0.30 m, the controller publishes zero velocity and logs “Distance target reached”. At the commanded speed, the move takes about 6 seconds. The 10-second deadline limits the duration if the measured displacement never reaches the target.
 
-Forward and backward:
+For left and right turns, I set angular.z to +0.30 rad/s for a left turn and −0.30 rad/s for a right turn. The IMU callback converts the orientation quaternion to yaw and accumulates the signed change between consecutive readings. I wrap each change to the interval from −π to +π before adding it to the total. For example, a change from +179° to −179° represents a 2° left turn. Direct subtraction would give −358°.
 
-- Publish `linear.x = +0.05` m/s for forward, or `-0.05` m/s for backward.
-- On each tick, compute the Euclidean distance from the origin to the current odometry position.
-- When the distance is at least 0.30 m, stop and log `Distance target reached`.
-- The nominal time is 0.30 / 0.05 = 6 seconds. The 10-second deadline leaves margin.
+The controller stops when the accumulated yaw reaches +90° for a left turn or −90° for a right turn and logs “Turn target reached”. At 0.30 rad/s, a 90° turn takes approximately 5.24 seconds. As with translation, the measured motion determines completion and the deadline limits the duration.
 
-Turns:
+#### Preview, live operation, and stopping
 
-- Publish `angular.z = +0.30` rad/s for left, or `-0.30` rad/s for right.
-- The IMU callback computes yaw from the quaternion and adds each change to a turn accumulator. Each change is wrapped to the range −π to +π, so a wrap at ±180° does not create a large false jump.
-- On each tick, compare the signed accumulated turn with 90° (π/2 radians).
-- When the target is reached, stop and log `Turn target reached`.
-- The nominal time is (π/2) / 0.30 = 5.24 seconds. The 10-second deadline leaves margin.
+I used two output topics to test the controller before driving the base. In preview mode, the controller publishes to `/test_cmd_vel`. With the robot stationary, a `FORWARD` command produces a velocity request of 0.05 m/s, but the odometry position stays the same. The controller therefore reaches the 10-second deadline and logs `Motion timeout`. This explains the preview result in Section 4.4.
 
-The controller publishes a new `TwistStamped` on every tick while a command is active. Each message has a fresh ROS timestamp. This matters for a base that expects a current stamp. A stop publishes one zero-velocity message.
+With `--live` enabled, the controller publishes to `/cmd_vel`, which the base subscribes to. When a stop condition occurs, the controller clears the active movement and publishes a zero-velocity message.
 
-**Preview and live behavior**: Preview is the safe rehearsal mode. The base ignores `/test_cmd_vel`, so the wheels do not turn. This creates one behavior that can look like a fault.
+**Table 8** — Conditions that stop an active movement
 
-- A preview FORWARD publishes `linear.x: 0.05` for a while.
-- The robot does not move, so odometry does not change.
-- The distance never reaches 0.30 m.
-- After 10 seconds, the controller logs `Motion timeout` and publishes zero.
-
-This is the correct preview result. `Distance target reached` can only happen when the base moves and odometry changes.
-
-**Stop paths**: Table 8 lists every way the robot stops.
-
-**Table 8**: Every way the robot stops.
-
-| Trigger | What happens |
+| Trigger | Controller response |
 |---|---|
-| STOP command or `s` key | Active command cleared; zero velocity published |
-| LiDAR object closer than 0.30 m, or a missing quadrant | Scan callback stops the robot at once |
-| Required sensor missing or older than 1 second | The next tick stops the robot |
-| 10-second deadline | The next tick stops the robot with `Motion timeout` |
-| Forward/backward distance reached | The next tick stops with `Distance target reached` |
-| Turn angle reached | The next tick stops with `Turn target reached` |
-| `q`, Ctrl+C, or stdin close | The controller stops with `Controller exiting` |
-| SSH session ends normally | EOF reaches the controller; it stops and exits |
+| `STOP` from either input, including the laptop's `s` shortcut | Stops immediately, regardless of sensor status or command age |
+| Valid LiDAR return at or below 0.30 m, or a quadrant with no valid return | Stops in the scan callback |
+| A required sensor becomes unavailable or stale | Stops at the next control tick |
+| The 10-second deadline expires | Stops and logs `Motion timeout` |
+| Odometry displacement reaches 0.30 m | Stops and logs `Distance target reached` |
+| Accumulated yaw reaches 90° in the requested direction | Stops and logs `Turn target reached` |
+| `q`, Ctrl+C, or normal closure of standard input | Stops during shutdown and logs `Controller exiting` |
 
-There is one important limit. If the SSH link is cut abruptly, the remote Python process may be killed before its cleanup code runs. In that case the final zero may not be sent. The 10-second deadline protects a live controller process, but not a process that has already been killed. Keep the robot's power switch in reach during live tests.
+A normal SSH disconnect closes standard input and allows the controller to run its shutdown routine. An abrupt disconnect can terminate the process before it publishes the final zero-velocity message. The 10-second deadline depends on the controller continuing to run.
 
 ### 3.7 One command from start to finish
 
@@ -494,10 +445,10 @@ The system has several independent layers. No single layer is trusted on its own
 
 1. **Preview by default**: live mode needs the explicit `--live` flag. Preview cannot move the base because the base does not subscribe to `/test_cmd_vel`.
 2. **Exact phrases only**: a misheard phrase becomes no command, not a guess. Negations and two-command sentences are rejected.
-3. **One command at a time**: a new motion command is ignored while another is active. There is no command queue to surprise the operator.
+3. **One command at a time.** The controller ignores motion requests it processes during an active movement. It does not save them for the next movement.
 4. **STOP has priority**: it bypasses the stale-command rule and works while a motion is active.
 5. **Sensor freshness**: the controller refuses to start, and stops an active motion, if `/scan` and the needed motion sensor are missing or older than 1 second.
-6. **LiDAR stop**: a return closer than 0.30 m, or an incomplete scan, stops an active motion at once.
+6. **LiDAR stop.** The controller stops if a valid return is at or below 0.30 m or if any quadrant has no valid return.
 7. **10-second deadline**: every motion has a hard time limit, even if the distance or angle never reaches its target.
 8. **Fresh stamped commands**: the controller publishes a new timestamped `TwistStamped` at 20 Hz. It does not rely on one long-lived command.
 9. **Operator control**: the `s` key sends a keyboard stop. `q` ends the session and stops the controller. The robot has a physical power switch.
@@ -629,7 +580,7 @@ The stretch goal was spoken distances and angles, such as "move forward fifty ce
 | No spoken amounts in the demo | "Move forward fifty centimeters" is rejected | Agree on a ROS payload with the team, then add it to the controller and tests |
 | 8-second recording cap | A long utterance ends the command-line session | Catch the capture error and return to the menu without closing SSH |
 | Fixed 0.05 m/s and 0.30 rad/s | No speed control and no ramp | Add a tested speed limit and acceleration profile |
-| Open-loop distance and angle | Wheel slip and odometry drift change the result | Add a closed-loop correction with a safe timeout |
+| Fixed speed until the stopping threshold | The robot can overshoot the target while slowing to a stop | Reduce speed as the remaining distance or angle decreases and measure the final error |
 | LiDAR is a single plane | Low, glass, and thin objects can be missed | Add a second sensor or a physical bumper; keep the operator watch |
 | Hard SSH drop | The final zero may not be sent if the remote process is killed | Add a robot-side watchdog that stops after a short command gap |
 | `TwistStamped` only | Older `Twist` images will not connect | Check the message type at startup and select the matching message |
@@ -670,7 +621,7 @@ The evidence supports the design, not the reliability. The automated tests pass,
 Four steps would turn this design into a measured system.
 
 1. **Run the trial sheet in Section 5.5**: use both speakers, a quiet condition and a noisy condition, and record the transcript and the delay for every run. This is the missing MVP measurement.
-2. **Close the loop on distance and angle**: use odometry and IMU feedback to correct the target, and keep the 10-second deadline as the guard.
+2. **Improve stopping accuracy.** Use the remaining distance or angle to reduce commanded speed near the target. Compare the current and revised controllers over repeated 0.30 m moves and 90° turns. Measure the final position and heading independently of the onboard sensors, and retain the 10-second timeout.
 3. **Add a robot-side watchdog**: if no command arrives for a short time, publish zero. This covers the case where the SSH process is killed before its cleanup code runs.
 4. **Write a log file on the laptop**: record each transcript, command, and result with a timestamp, so a later trial set has data to analyze.
 
